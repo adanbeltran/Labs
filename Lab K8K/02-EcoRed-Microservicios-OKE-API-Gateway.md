@@ -50,7 +50,8 @@
 <a id="1-1"></a>
 ### 1.1. Arquitectura que se implementará
 
-![Arquitectura lógica y de red EcoRed](./recursos/01-arquitectura.png)
+<img width="2091" height="1956" alt="image" src="https://github.com/user-attachments/assets/9f8fef6d-4d29-4276-9267-e6975b494a74" />
+
 
 En este taller se agregan los componentes de aplicación a la infraestructura creada en el Taller 1. El plano de control es administrado por Oracle; los Worker Nodes ejecutan los seis Pods de aplicación. Los Services y los balanceadores conectan clientes con las réplicas. La distribución de Pods dibujada es la inicial deseada, no una asignación rígida.
 
@@ -66,7 +67,8 @@ El gateway Node.js del taller de Docker no se despliega. OCI API Gateway asume s
 <a id="1-2"></a>
 ### 1.2. De las imágenes OCIR a los Pods
 
-![Deployment, ReplicaSet, Pods, configuración y Service](./recursos/02-deployment-service.png)
+<img width="2529" height="793" alt="02-deployment-service" src="https://github.com/user-attachments/assets/cb7a8dea-2e8d-4cbf-bf30-512c3319a581" />
+
 
 Un Deployment describe la imagen y el número de réplicas deseado. Su ReplicaSet mantiene ese número de Pods. Se crearán dos réplicas por componente y se favorecerá una por nodo mediante `topologySpreadConstraints`. Cada Pod contiene un contenedor y recibe su configuración al iniciar.
 
@@ -99,14 +101,18 @@ flowchart LR
 <a id="1-4"></a>
 ### 1.4. Configuración y seguridad de las API
 
-![Autenticación Firebase y enrutamiento mediante OCI API Gateway](./recursos/03-gateway-seguridad.png)
+<img width="3662" height="539" alt="03-gateway-seguridad" src="https://github.com/user-attachments/assets/32ec4e94-d629-434e-a392-02c8d0e45c82" />
+
+
 
 ConfigMaps almacenan valores de configuración; Secrets contienen credenciales (Base64 no es cifrado). Firebase entrega un ID token; OCI API Gateway valida firma, emisor y audiencia y sobrescribe `X-User-Id` a partir del claim `sub`. Los microservicios aplican la autorización de negocio. CORS permite las solicitudes del origen del frontend; no sustituye la autenticación. Las reglas de red limitan el acceso a los servicios privados. El taller usa una VCN dedicada y HTTP en los tramos privados; para producción se debe proteger además la comunicación interna y evitar que workloads no confiables puedan suplantar encabezados.
 
 <a id="1-5"></a>
 ### 1.5. Secuencia de trabajo
 
-![Ruta de trabajo](./recursos/04-fases.png)
+<img width="2642" height="311" alt="04-fases" src="https://github.com/user-attachments/assets/ca034331-10a9-4ae5-8490-6a5c29d739bb" />
+
+
 
 Primero se comprueba que los contenedores arrancan y se comunican por los Services. Solo después se crean los balanceadores y el Gateway. Así, si falla la aplicación, es posible determinar en qué capa está el problema.
 
